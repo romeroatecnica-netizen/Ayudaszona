@@ -1,0 +1,151 @@
+import {
+  CANONICAL_ORIGIN,
+  LANG_META,
+  SUPPORTED_LANGS,
+  getCanonicalUrl,
+} from '../constants/seo';
+import type { TranslationBundle } from '../i18n/types';
+import type { SupportedLang } from '../types/grants';
+
+const LANG_PREF_KEY = 'ayudaszona_lang_v1';
+
+export function isSupportedLang(value: string | null | undefined): value is SupportedLang {
+  if (!value) return false;
+  return (SUPPORTED_LANGS as readonly string[]).includes(value);
+}
+
+export function detectInitialLang(): SupportedLang {
+  if (typeof window === 'undefined') return 'es';
+
+  // 1. Check ?lang= query parameter
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang')?.toLowerCase();
+    if (isSupportedLang(paramLang)) {
+      return paramLang;
+    }
+  } catch {
+    // ignore URL parsing issues
+  }
+
+  // 2. Check saved preference
+  try {
+    const saved = window.localStorage.getItem(LANG_PREF_KEY);
+    if (isSupportedLang(saved)) {
+      return saved;
+    }
+  } catch {
+    // ignore storage issues
+  }
+
+  // 3. Check navigator.language
+  try {
+    const navLang = (window.navigator.language || '').toLowerCase();
+    if (navLang.startsWith('ar-ma') || navLang === 'ary') return 'ary';
+    if (navLang.startsWith('ar')) return 'ar';
+    if (navLang.startsWith('en')) return 'en';
+    if (navLang.startsWith('ro')) return 'ro';
+    if (navLang.startsWith('zh')) return 'zh';
+    if (navLang.startsWith('fr')) return 'fr';
+  } catch {
+    // ignore navigator issues
+  }
+
+  return 'es';
+}
+
+export function saveLangPreference(lang: SupportedLang): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(LANG_PREF_KEY, lang);
+  } catch {
+    // ignore
+  }
+}
+
+function setMetaContent(selector: string, content: string): void {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute('content', content);
+  }
+}
+
+function setLinkHref(selector: string, href: string): void {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute('href', href);
+  }
+}
+
+export function syncDocumentSeo(lang: SupportedLang, bundle: TranslationBundle): void {
+  if (typeof document === 'undefined') return;
+
+  const meta = LANG_META[lang];
+  const canonicalUrl = getCanonicalUrl(lang);
+
+  // Language & Direction
+  document.documentElement.lang = lang;
+  document.documentElement.dir = meta.dir;
+
+  // Title & Meta Description
+  document.title = bundle.seo.title;
+  setMetaContent('meta[name="description"]', bundle.seo.description);
+
+  // Canonical & Hreflang (strictly tied to CANONICAL_ORIGIN)
+  setLinkHref('link[rel="canonical"]', canonicalUrl);
+  for (const code of SUPPORTED_LANGS) {
+    setLinkHref(`link[rel="alternate"][hreflang="${code}"]`, getCanonicalUrl(code));
+  }
+  setLinkHref('link[rel="alternate"][hreflang="x-default"]', `${CANONICAL_ORIGIN}/`);
+
+  // OpenGraph & Twitter
+  setMetaContent('meta[property="og:url"]', canonicalUrl);
+  setMetaContent('meta[property="og:locale"]', meta.ogLocale);
+  setMetaContent('meta[property="og:title"]', bundle.seo.ogTitle);
+  setMetaContent('meta[property="og:description"]', bundle.seo.ogDescription);
+  setMetaContent('meta[name="twitter:title"]', bundle.seo.ogTitle);
+  setMetaContent('meta[name="twitter:description"]', bundle.seo.ogDescription);
+
+  // Dynamic JSON-LD (WebApplication + HowTo + FAQPage)
+  const jsonLdEl = document.getElementById('ayudaszona-jsonld');
+  if (jsonLdEl) {
+    const graph = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebApplication',
+          name: 'AyudasZona',
+          url: canonicalUrl,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'All',
+          inLanguage: lang,
+          isAccessibleForFree: true,
+          description: bundle.seo.description,
+        },
+        {
+          '@type': 'HowTo',
+          name: bundle.seo.howToName,
+          inLanguage: lang,
+          step: bundle.seo.howToSteps.map((s) => ({
+            '@type': 'HowToStep',
+            name: s.name,
+            text: s.text,
+          })),
+        },
+        {
+          '@type': 'FAQPage',
+          inLanguage: lang,
+          mainEntity: bundle.editorial.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    };
+    jsonLdEl.textContent = JSON.stringify(graph);
+  }
+}
