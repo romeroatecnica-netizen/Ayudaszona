@@ -1,26 +1,34 @@
 import { ArrowDown, FileText, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { AdSlot } from './components/AdSlot';
 import { AffiliationBlock } from './components/AffiliationBlock';
 import { AyudasZonaSvg } from './components/AyudasZonaSvg';
 import { ChecklistWorkspace } from './components/ChecklistWorkspace';
+import {
+  CookieConsentBanner,
+  loadConsentPreferences,
+  type ConsentPreferences,
+} from './components/CookieConsentBanner';
 import { EditorialSeoSection } from './components/EditorialSeoSection';
 import { GrantCatalog } from './components/GrantCatalog';
 import { Header } from './components/Header';
+import { LegalPages } from './components/LegalPages';
 import { SummaryDocument } from './components/SummaryDocument';
-import { CANONICAL_ORIGIN, isRtlLang } from './constants/seo';
+import { CANONICAL_ORIGIN, getCanonicalUrl, isRtlLang } from './constants/seo';
 import { GRANTS_CATALOG } from './data/grantsData';
 import { TERRITORIES } from './data/territories';
+import { LEGAL_TRANSLATIONS } from './i18n/legalTranslations';
 import { TRANSLATIONS } from './i18n/translations';
 import type {
   ActiveFilters,
   GrantDraftData,
+  PageId,
   PersistedAppState,
   SupportedLang,
   TerritoryId,
 } from './types/grants';
 import {
   detectInitialLang,
+  detectInitialPage,
   isSupportedLang,
   saveLangPreference,
   syncDocumentSeo,
@@ -97,18 +105,59 @@ function findTerritoryForProvince(province: string): TerritoryId | null {
   return null;
 }
 
+function updateBrowserQuery(lang: SupportedLang, page: PageId): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const params = new URLSearchParams();
+    if (page !== 'home') {
+      params.set('page', page);
+    }
+    if (lang !== 'es') {
+      params.set('lang', lang);
+    }
+    const qs = params.toString();
+    const hash = page === 'home' ? window.location.hash : '';
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${hash}`;
+    window.history.pushState(null, '', nextUrl);
+  } catch {
+    // ignore history errors
+  }
+}
+
 export default function App() {
   const [appState, setAppState] = useState<PersistedAppState>(() => resolveInitialState());
+  const [activePage, setActivePage] = useState<PageId>(() => detectInitialPage());
+  const [consentPrefs, setConsentPrefs] = useState<ConsentPreferences | null>(() =>
+    loadConsentPreferences()
+  );
+  const [consentBannerOpen, setConsentBannerOpen] = useState<boolean>(
+    () => loadConsentPreferences() === null
+  );
 
   const lang = appState.lang;
   const t = TRANSLATIONS[lang];
+  const legal = LEGAL_TRANSLATIONS[lang];
   const isRtl = isRtlLang(lang);
 
   // Sync HTML lang/dir, canonical, hreflang, meta tags, and JSON-LD
   useEffect(() => {
-    syncDocumentSeo(lang, t);
+    syncDocumentSeo(lang, t, activePage, legal);
     saveLangPreference(lang);
-  }, [lang, t]);
+  }, [lang, t, activePage, legal]);
+
+  // Listen to browser back/forward navigation for ?page= and ?lang=
+  useEffect(() => {
+    const handlePopState = () => {
+      setActivePage(detectInitialPage());
+      const params = new URLSearchParams(window.location.search);
+      const paramLang = params.get('lang')?.toLowerCase();
+      if (isSupportedLang(paramLang)) {
+        setAppState((prev) => ({ ...prev, lang: paramLang }));
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Persist workspace to localStorage
   useEffect(() => {
@@ -123,7 +172,6 @@ export default function App() {
         : findTerritoryForProvince(appState.filters.province) || 'all';
 
     return GRANTS_CATALOG.filter((grant) => {
-      // Territory check
       if (effectiveTerritory !== 'all') {
         const matchesTerritory =
           grant.territories.includes('all') ||
@@ -131,19 +179,16 @@ export default function App() {
         if (!matchesTerritory) return false;
       }
 
-      // Province check (if grant explicitly restricts provinces)
       if (appState.filters.province && grant.provinces && grant.provinces.length > 0) {
         if (!grant.provinces.includes(appState.filters.province)) {
           return false;
         }
       }
 
-      // Profile check
       if (appState.filters.profile !== 'all' && grant.profile !== appState.filters.profile) {
         return false;
       }
 
-      // Keyword search (active language + Spanish fallback)
       if (q) {
         const haystack = [
           grant.title[lang],
@@ -179,6 +224,26 @@ export default function App() {
       ...prev,
       lang: nextLang,
     }));
+    updateBrowserQuery(nextLang, activePage);
+  };
+
+  const handleNavigatePage = (page: PageId, anchorId?: string) => {
+    setActivePage(page);
+    updateBrowserQuery(lang, page);
+    if (typeof window !== 'undefined') {
+      if (page === 'home' && anchorId) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(anchorId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
   };
 
   const handleChangeFilters = (nextFilters: ActiveFilters) => {
@@ -275,113 +340,201 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-[#F8FAFC] text-slate-900">
-      <Header lang={lang} onChangeLang={handleChangeLang} t={t} />
+      <Header
+        lang={lang}
+        activePage={activePage}
+        onChangeLang={handleChangeLang}
+        onNavigatePage={handleNavigatePage}
+        t={t}
+        legal={legal}
+      />
 
       <main className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
-        {/* Hero */}
-        <section className="no-print space-y-6">
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-8">
-            <p className="text-xs font-semibold text-[#1E40AF]">{t.hero.kicker}</p>
-            <h1 className="text-balance mt-2 max-w-4xl font-display text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-              {t.hero.h1}
-            </h1>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              {t.hero.subtitle}
-            </p>
+        {activePage !== 'home' ? (
+          <LegalPages
+            page={activePage}
+            legal={legal}
+            onBackHome={() => handleNavigatePage('home', 'top')}
+            onReopenConsent={() => setConsentBannerOpen(true)}
+          />
+        ) : (
+          <>
+            {/* Hero */}
+            <section className="no-print space-y-6">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-8">
+                <p className="text-xs font-semibold text-[#1E40AF]">{t.hero.kicker}</p>
+                <h1 className="text-balance mt-2 max-w-4xl font-display text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+                  {t.hero.h1}
+                </h1>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                  {t.hero.subtitle}
+                </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a
-                href="#buscador"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#1E40AF] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E3A8A] whitespace-nowrap shrink-0"
-              >
-                <span>{t.hero.ctaPrimary}</span>
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="#resumen"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-[#1E40AF]/40 hover:bg-slate-100 whitespace-nowrap shrink-0"
-              >
-                <FileText className="h-4 w-4 text-[#1E40AF]" aria-hidden="true" />
-                <span>{t.hero.ctaSecondary}</span>
-              </a>
-            </div>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#buscador"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#1E40AF] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E3A8A] whitespace-nowrap shrink-0"
+                  >
+                    <span>{t.hero.ctaPrimary}</span>
+                    <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="#resumen"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-[#1E40AF]/40 hover:bg-slate-100 whitespace-nowrap shrink-0"
+                  >
+                    <FileText className="h-4 w-4 text-[#1E40AF]" aria-hidden="true" />
+                    <span>{t.hero.ctaSecondary}</span>
+                  </a>
+                </div>
 
-            <div className="mt-5 flex items-start gap-2 border-t border-[#E2E8F0] pt-4 text-xs text-slate-600">
-              <ShieldCheck
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
-                aria-hidden="true"
-              />
-              <span>{t.hero.privacyNote}</span>
-            </div>
-          </div>
+                <div className="mt-5 flex items-start gap-2 border-t border-[#E2E8F0] pt-4 text-xs text-slate-600">
+                  <ShieldCheck
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+                    aria-hidden="true"
+                  />
+                  <span>{t.hero.privacyNote}</span>
+                </div>
+              </div>
 
-          <AyudasZonaSvg t={t} isRtl={isRtl} />
-        </section>
+              <AyudasZonaSvg t={t} isRtl={isRtl} />
+            </section>
 
-        {/* 1. Interactive Filter & Catalog */}
-        <GrantCatalog
-          lang={lang}
-          t={t}
-          filters={appState.filters}
-          onChangeFilters={handleChangeFilters}
-          filteredGrants={filteredGrants}
-          selectedGrantId={selectedGrant.id}
-          onSelectGrant={handleSelectGrant}
-          recordsByGrant={appState.recordsByGrant}
-        />
+            {/* 1. Interactive Filter & Catalog */}
+            <GrantCatalog
+              lang={lang}
+              t={t}
+              filters={appState.filters}
+              onChangeFilters={handleChangeFilters}
+              filteredGrants={filteredGrants}
+              selectedGrantId={selectedGrant.id}
+              onSelectGrant={handleSelectGrant}
+              recordsByGrant={appState.recordsByGrant}
+            />
 
-        {/* 2. Checklist & Draft Workspace */}
-        <ChecklistWorkspace
-          lang={lang}
-          t={t}
-          grant={selectedGrant}
-          checkedDocIds={activeRecord.checkedDocIds}
-          onToggleDoc={handleToggleDoc}
-          onClearChecklist={handleClearChecklist}
-          draft={activeRecord.draft}
-          onUpdateDraft={handleUpdateDraft}
-          onClearDraft={handleClearDraft}
-        />
+            {/* 2. Checklist & Draft Workspace */}
+            <ChecklistWorkspace
+              lang={lang}
+              t={t}
+              grant={selectedGrant}
+              checkedDocIds={activeRecord.checkedDocIds}
+              onToggleDoc={handleToggleDoc}
+              onClearChecklist={handleClearChecklist}
+              draft={activeRecord.draft}
+              onUpdateDraft={handleUpdateDraft}
+              onClearDraft={handleClearDraft}
+            />
 
-        {/* 3. Printable Summary, Share & JSON/CSV */}
-        <SummaryDocument
-          lang={lang}
-          t={t}
-          filters={appState.filters}
-          grant={selectedGrant}
-          checkedDocIds={activeRecord.checkedDocIds}
-          draft={activeRecord.draft}
-          fullState={appState}
-          onImportState={handleImportState}
-        />
+            {/* 3. Printable Summary, Share & JSON/CSV */}
+            <SummaryDocument
+              lang={lang}
+              t={t}
+              filters={appState.filters}
+              grant={selectedGrant}
+              checkedDocIds={activeRecord.checkedDocIds}
+              draft={activeRecord.draft}
+              fullState={appState}
+              onImportState={handleImportState}
+            />
 
-        {/* AdSense Slot 1 (between tool/summary and editorial SEO) */}
-        <AdSlot slotId="1001001001" minHeightClass="min-h-[112px]" t={t} />
+            {/* Contextual Affiliation (discreet & helpful) */}
+            <AffiliationBlock t={t} />
 
-        {/* Contextual Affiliation */}
-        <AffiliationBlock t={t} />
-
-        {/* Editorial SEO Guide, Interactive FAQ & Disclaimer */}
-        <EditorialSeoSection t={t} />
-
-        {/* AdSense Slot 2 (end of page) */}
-        <AdSlot slotId="1001001002" minHeightClass="min-h-[112px]" t={t} />
+            {/* Editorial SEO Guide, Interactive FAQ & Disclaimer */}
+            <EditorialSeoSection t={t} />
+          </>
+        )}
       </main>
 
       <footer className="no-print border-t border-[#E2E8F0] bg-[#FFFFFF]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-slate-500 sm:px-6">
-          <p>{t.footer.brandNote}</p>
-          <p>
-            {t.footer.canonicalLabel}{' '}
+        <div className="mx-auto max-w-6xl space-y-4 px-4 py-7 text-xs text-slate-600 sm:px-6">
+          <nav
+            aria-label="Enlaces legales y de confianza"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#E2E8F0] pb-4 font-medium"
+          >
             <a
-              href={`${CANONICAL_ORIGIN}/`}
-              className="font-medium text-[#1E40AF] hover:underline"
+              href={getCanonicalUrl(lang, 'about')}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePage('about');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
             >
-              {CANONICAL_ORIGIN}/
+              {legal.footerLinks.about}
             </a>
-          </p>
+            <a
+              href={getCanonicalUrl(lang, 'legal')}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePage('legal');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legal.footerLinks.legal}
+            </a>
+            <a
+              href={getCanonicalUrl(lang, 'privacy')}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePage('privacy');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legal.footerLinks.privacy}
+            </a>
+            <a
+              href={getCanonicalUrl(lang, 'cookies')}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePage('cookies');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legal.footerLinks.cookies}
+            </a>
+            <a
+              href={getCanonicalUrl(lang, 'contact')}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePage('contact');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legal.footerLinks.contact}
+            </a>
+            <button
+              type="button"
+              onClick={() => setConsentBannerOpen(true)}
+              className="text-slate-600 hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+            >
+              {legal.footerLinks.cookieSettings}
+            </button>
+          </nav>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 text-slate-500">
+            <p>{t.footer.brandNote}</p>
+            <p>
+              {t.footer.canonicalLabel}{' '}
+              <a
+                href={`${CANONICAL_ORIGIN}/`}
+                className="font-medium text-[#1E40AF] hover:underline"
+              >
+                {CANONICAL_ORIGIN}/
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
+
+      <CookieConsentBanner
+        legal={legal}
+        isOpen={consentBannerOpen}
+        initialAdsConsent={consentPrefs ? consentPrefs.personalizedAds : true}
+        onClose={(prefs) => {
+          setConsentPrefs(prefs);
+          setConsentBannerOpen(false);
+        }}
+        onNavigatePage={(p) => handleNavigatePage(p)}
+      />
     </div>
   );
 }

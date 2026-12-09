@@ -1,4 +1,4 @@
-import type { SupportedLang } from '../types/grants';
+import type { PageId, SupportedLang } from '../types/grants';
 
 export const CANONICAL_ORIGIN = 'https://ayudaszona.bastelar.com';
 
@@ -12,17 +12,31 @@ export const SUPPORTED_LANGS: readonly SupportedLang[] = [
   'fr',
 ] as const;
 
+export const SUPPORTED_PAGES: readonly PageId[] = [
+  'home',
+  'about',
+  'privacy',
+  'cookies',
+  'legal',
+  'contact',
+] as const;
+
 export const RTL_LANGS: ReadonlySet<SupportedLang> = new Set(['ar', 'ary']);
 
 export function isRtlLang(lang: SupportedLang): boolean {
   return RTL_LANGS.has(lang);
 }
 
-export function getCanonicalUrl(lang: SupportedLang): string {
-  if (lang === 'es') {
-    return `${CANONICAL_ORIGIN}/`;
+export function getCanonicalUrl(lang: SupportedLang, page: PageId = 'home'): string {
+  const params = new URLSearchParams();
+  if (page !== 'home') {
+    params.set('page', page);
   }
-  return `${CANONICAL_ORIGIN}/?lang=${lang}`;
+  if (lang !== 'es') {
+    params.set('lang', lang);
+  }
+  const qs = params.toString();
+  return qs ? `${CANONICAL_ORIGIN}/?${qs}` : `${CANONICAL_ORIGIN}/`;
 }
 
 export const LANG_META: Record<

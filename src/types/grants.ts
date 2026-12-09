@@ -1,5 +1,7 @@
 export type SupportedLang = 'es' | 'en' | 'ar' | 'ary' | 'ro' | 'zh' | 'fr';
 
+export type PageId = 'home' | 'about' | 'privacy' | 'cookies' | 'legal' | 'contact';
+
 export type TerritoryId =
   | 'all'
   | 'madrid'

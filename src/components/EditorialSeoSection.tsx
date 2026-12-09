@@ -1,5 +1,4 @@
 import { ChevronDown, Info } from 'lucide-react';
-import { useState } from 'react';
 import type { TranslationBundle } from '../i18n/types';
 
 interface EditorialSeoSectionProps {
@@ -7,11 +6,9 @@ interface EditorialSeoSectionProps {
 }
 
 export function EditorialSeoSection({ t }: EditorialSeoSectionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
     <section id="guia" className="no-print space-y-8">
-      {/* Editorial Guide */}
+      {/* Editorial Guide (directly in initial DOM with H2/H3 structure) */}
       <article className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-8">
         <h2 className="text-balance font-display text-xl font-bold text-slate-900 sm:text-2xl">
           {t.editorial.heading}
@@ -32,41 +29,27 @@ export function EditorialSeoSection({ t }: EditorialSeoSectionProps) {
         </div>
       </article>
 
-      {/* Interactive Expandable FAQ */}
+      {/* Interactive FAQ using native <details> so all answers exist in initial DOM */}
       <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-8">
         <h2 className="font-display text-lg font-bold text-slate-900 sm:text-xl">
           {t.editorial.faqHeading}
         </h2>
 
         <div className="mt-4 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
-          {t.editorial.faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={idx}>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 py-4 text-start transition-colors hover:text-[#1E40AF] cursor-pointer"
-                >
-                  <span className="font-display text-sm font-semibold text-slate-900 sm:text-base">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#1E40AF]' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {isOpen && (
-                  <div className="pb-4 text-sm leading-relaxed text-slate-600">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {t.editorial.faqs.map((faq, idx) => (
+            <details key={idx} open={idx === 0} className="group">
+              <summary className="flex w-full list-none items-center justify-between gap-4 py-4 text-start transition-colors hover:text-[#1E40AF] cursor-pointer [&::-webkit-details-marker]:hidden">
+                <h3 className="font-display text-sm font-semibold text-slate-900 sm:text-base">
+                  {faq.question}
+                </h3>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:text-[#1E40AF]"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="pb-4 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </div>
 
