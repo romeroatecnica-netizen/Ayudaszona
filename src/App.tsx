@@ -1,6 +1,5 @@
 import { ArrowDown, FileText, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { AffiliationBlock } from './components/AffiliationBlock';
 import { AyudasZonaSvg } from './components/AyudasZonaSvg';
 import { ChecklistWorkspace } from './components/ChecklistWorkspace';
 import {
@@ -435,9 +434,6 @@ export default function App() {
               fullState={appState}
               onImportState={handleImportState}
             />
-
-            {/* Contextual Affiliation (discreet & helpful) */}
-            <AffiliationBlock t={t} />
 
             {/* Editorial SEO Guide, Interactive FAQ & Disclaimer */}
             <EditorialSeoSection t={t} />

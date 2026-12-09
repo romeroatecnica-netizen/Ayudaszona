@@ -149,43 +149,6 @@ export const BUNDLE_ES: TranslationBundle = {
   ads: {
     reservedLabel: 'Espacio publicitario',
   },
-  affiliation: {
-    heading: 'Material práctico para organizar expedientes y trámites',
-    subtitle:
-      'Selección orientativa de carpetas, lectores de certificado digital, manuales y agendas para preparar convocatorias sin extravíos.',
-    disclosure:
-      'Aviso de afiliación: como afiliado de Amazon, los enlaces siguientes pueden generar una comisión sin coste adicional para ti.',
-    items: [
-      {
-        title: 'Carpetas y archivadores de expediente',
-        description:
-          'Clasificadores por pestañas para separar presupuestos, facturas proforma, certificados y copias compulsadas.',
-        cta: 'Ver archivadores en Amazon',
-        searchQuery: 'carpetas archivadores documentos expediente separadores',
-      },
-      {
-        title: 'Lectores de tarjetas DNIe y accesorios',
-        description:
-          'Lectores USB compatibles con DNI electrónico y certificados para firmar trámites en sedes electrónicas.',
-        cta: 'Ver lectores DNIe en Amazon',
-        searchQuery: 'lector tarjetas dnie usb certificado digital',
-      },
-      {
-        title: 'Libros sobre ayudas, pymes y vivienda',
-        description:
-          'Guías prácticas de emprendimiento, gestión de pymes, fiscalidad de autónomos y reformas de eficiencia energética.',
-        cta: 'Ver guías y libros en Amazon',
-        searchQuery: 'libros emprendimiento gestion pymes autonomos reforma vivienda',
-      },
-      {
-        title: 'Agendas y cuadernos de seguimiento',
-        description:
-          'Planificadores semanales para anotar ventanas de convocatoria, subsanaciones y plazos de justificación.',
-        cta: 'Ver agendas en Amazon',
-        searchQuery: 'agenda planificador seguimiento plazos oficina',
-      },
-    ],
-  },
   editorial: {
     heading: 'Guía práctica: cómo preparar una solicitud de ayuda antes de ir a la sede electrónica',
     intro:
@@ -400,43 +363,6 @@ export const BUNDLE_EN: TranslationBundle = {
   },
   ads: {
     reservedLabel: 'Advertisement space',
-  },
-  affiliation: {
-    heading: 'Practical supplies for organizing grant files & e-filing',
-    subtitle:
-      'Curated folders, electronic ID card readers, handbooks, and deadline planners to keep paperwork in order.',
-    disclosure:
-      'Affiliate disclosure: as an Amazon Associate, the links below may earn a small commission at no extra cost to you.',
-    items: [
-      {
-        title: 'Document folders & file organizers',
-        description:
-          'Tabbed expanding folders to keep proforma quotes, certificates, and payment receipts separated.',
-        cta: 'Browse folders on Amazon',
-        searchQuery: 'carpetas archivadores documentos expediente separadores',
-      },
-      {
-        title: 'DNIe smartcard readers & desk tools',
-        description:
-          'USB smartcard readers compatible with Spanish e-ID (DNIe) for signing on government portals.',
-        cta: 'Browse card readers on Amazon',
-        searchQuery: 'lector tarjetas dnie usb certificado digital',
-      },
-      {
-        title: 'Books on grants, SMEs & home upgrades',
-        description:
-          'Practical Spanish guides on entrepreneurship, SME management, freelancer taxes, and home renovation.',
-        cta: 'Browse books on Amazon',
-        searchQuery: 'libros emprendimiento gestion pymes autonomos reforma vivienda',
-      },
-      {
-        title: 'Deadline planners & notebooks',
-        description:
-          'Structured planners to track call opening dates, amendment windows, and justification milestones.',
-        cta: 'Browse planners on Amazon',
-        searchQuery: 'agenda planificador seguimiento plazos oficina',
-      },
-    ],
   },
   editorial: {
     heading: 'Practical guide: preparing a grant application before visiting the official e-portal',

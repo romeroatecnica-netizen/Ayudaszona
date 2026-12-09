@@ -147,39 +147,6 @@ export const BUNDLE_RO: TranslationBundle = {
   ads: {
     reservedLabel: 'Spațiu publicitar',
   },
-  affiliation: {
-    heading: 'Materiale practice pentru organizarea dosarelor',
-    subtitle:
-      'Selecție de dosare, cititoare de card DNIe, ghiduri și agende pentru urmărirea termenelor.',
-    disclosure:
-      'Notă de afiliere: ca partener Amazon, linkurile de mai jos pot genera un comision fără cost suplimentar pentru tine.',
-    items: [
-      {
-        title: 'Dosare și bibliorafturi cu separatoare',
-        description: 'Pentru organizarea certificatelor fiscale, ofertelor și dovezilor de plată.',
-        cta: 'Vezi dosare pe Amazon',
-        searchQuery: 'carpetas archivadores documentos expediente separadores',
-      },
-      {
-        title: 'Cititoare card DNIe și certificat digital',
-        description: 'Cititoare USB compatibile cu DNIe pentru semnarea pe portalurile oficiale.',
-        cta: 'Vezi cititoare pe Amazon',
-        searchQuery: 'lector tarjetas dnie usb certificado digital',
-      },
-      {
-        title: 'Cărți despre subvenții, IMM și renovări',
-        description: 'Ghiduri practice despre antreprenoriat, fiscalitate PFA și eficiență energetică.',
-        cta: 'Vezi cărți pe Amazon',
-        searchQuery: 'libros emprendimiento gestion pymes autonomos reforma vivienda',
-      },
-      {
-        title: 'Agende și planificatoare pentru termene',
-        description: 'Pentru notarea datelor de deschidere, clarificări și justificări.',
-        cta: 'Vezi agende pe Amazon',
-        searchQuery: 'agenda planificador seguimiento plazos oficina',
-      },
-    ],
-  },
   editorial: {
     heading: 'Ghid practic: cum să pregătești dosarul înainte de portalul electronic',
     intro:
@@ -383,37 +350,6 @@ export const BUNDLE_ZH: TranslationBundle = {
   },
   ads: {
     reservedLabel: '广告预留位',
-  },
-  affiliation: {
-    heading: '整理申报材料与电子政务办公实用工具',
-    subtitle: '精选文件分类夹、DNIe 读卡器、实用指南书籍及日程本，助您有条理地准备材料。',
-    disclosure: '联盟推广声明：作为亚马逊合作伙伴，通过以下链接购买可能会为我们带来佣金，且不会增加您的任何额外费用。',
-    items: [
-      {
-        title: '文件分类夹与档案收纳册',
-        description: '多隔层风琴夹，方便分类存放报价单、完税证明及银行回单。',
-        cta: '在亚马逊查看收纳夹',
-        searchQuery: 'carpetas archivadores documentos expediente separadores',
-      },
-      {
-        title: 'DNIe 智能卡读卡器与办公配件',
-        description: '兼容西班牙电子身份证与数字证书的 USB 读卡器，便于在政府官网签名。',
-        cta: '在亚马逊查看读卡器',
-        searchQuery: 'lector tarjetas dnie usb certificado digital',
-      },
-      {
-        title: '创业补贴、中小企业与家装指南书籍',
-        description: '关于西班牙中小企业管理、个体户税务及住房节能改造的实用参考书。',
-        cta: '在亚马逊查看图书',
-        searchQuery: 'libros emprendimiento gestion pymes autonomos reforma vivienda',
-      },
-      {
-        title: '截止日期追踪日程本',
-        description: '用于记录各类补贴开放窗口期、补正期限及核销节点的办公记事本。',
-        cta: '在亚马逊查看日程本',
-        searchQuery: 'agenda planificador seguimiento plazos oficina',
-      },
-    ],
   },
   editorial: {
     heading: '实用指南：前往西班牙官方电子政务平台前如何做好准备',
@@ -620,39 +556,6 @@ export const BUNDLE_FR: TranslationBundle = {
   },
   ads: {
     reservedLabel: 'Espace publicitaire',
-  },
-  affiliation: {
-    heading: 'Fournitures utiles pour organiser vos dossiers administratifs',
-    subtitle:
-      'Sélection de chemises, lecteurs de carte DNIe, ouvrages pratiques et agendas pour suivre vos échéances.',
-    disclosure:
-      'Information d’affiliation : en tant que Partenaire Amazon, les liens ci-dessous peuvent générer une commission sans surcoût pour vous.',
-    items: [
-      {
-        title: 'Chemises et classeurs à onglets',
-        description: 'Pour séparer devis, attestations fiscales et justificatifs bancaires.',
-        cta: 'Voir les classeurs sur Amazon',
-        searchQuery: 'carpetas archivadores documentos expediente separadores',
-      },
-      {
-        title: 'Lecteurs de carte DNIe et certificat numérique',
-        description: 'Lecteurs USB compatibles DNIe pour signer vos démarches sur les portails officiels.',
-        cta: 'Voir les lecteurs sur Amazon',
-        searchQuery: 'lector tarjetas dnie usb certificado digital',
-      },
-      {
-        title: 'Livres sur les aides, PME et rénovation',
-        description: 'Guides pratiques sur l’entrepreneuriat, la gestion de PME et la rénovation énergétique.',
-        cta: 'Voir les livres sur Amazon',
-        searchQuery: 'libros emprendimiento gestion pymes autonomos reforma vivienda',
-      },
-      {
-        title: 'Agendas et carnets de suivi des délais',
-        description: 'Pour noter les dates d’ouverture, compléments de dossier et justifications.',
-        cta: 'Voir les agendas sur Amazon',
-        searchQuery: 'agenda planificador seguimiento plazos oficina',
-      },
-    ],
   },
   editorial: {
     heading: 'Guide pratique : préparer sa demande d’aide avant le portail électronique',

@@ -146,39 +146,6 @@ export const BUNDLE_AR: TranslationBundle = {
   ads: {
     reservedLabel: 'مساحة إعلانية',
   },
-  affiliation: {
-    heading: 'مستلزمات عملية لتنظيم ملفات المنح والإجراءات',
-    subtitle:
-      'مجموعة مختارة من الملفات وقارئات البطاقة الإلكترونية والكتب والمفكرات لتتبع المواعيد.',
-    disclosure:
-      'إفصاح الشراكة: بصفتنا شركاء أمازون، قد تحقق الروابط التالية عمولة دون أي تكلفة إضافية عليك.',
-    items: [
-      {
-        title: 'ملفات ومجلدات تنظيم الوثائق',
-        description: 'حافظات مقسمة لفرز الفواتير الأولية والشهادات والإيصالات البنكية.',
-        cta: 'عرض الملفات في أمازون',
-        searchQuery: 'carpetas archivadores documentos expediente separadores',
-      },
-      {
-        title: 'قارئات بطاقة الهوية الإلكترونية DNIe',
-        description: 'قارئات USB متوافقة مع البطاقة الإلكترونية للتوقيع في البوابات الرسمية.',
-        cta: 'عرض القارئات في أمازون',
-        searchQuery: 'lector tarjetas dnie usb certificado digital',
-      },
-      {
-        title: 'كتب حول المنح وريادة الأعمال والسكن',
-        description: 'أدلة عملية في إدارة المقاولات والضرائب وترميم المنازل.',
-        cta: 'عرض الكتب في أمازون',
-        searchQuery: 'libros emprendimiento gestion pymes autonomos reforma vivienda',
-      },
-      {
-        title: 'مفكرات متابعة المواعيد النهائية',
-        description: 'دفاتر تخطيط لتدوين مواعيد الفتح والتصحيحات وتبرير النفقات.',
-        cta: 'عرض المفكرات في أمازون',
-        searchQuery: 'agenda planificador seguimiento plazos oficina',
-      },
-    ],
-  },
   editorial: {
     heading: 'دليل عملي: كيف تجهز طلب المنحة قبل الدخول إلى البوابة الإلكترونية الرسمية',
     intro:
@@ -383,39 +350,6 @@ export const BUNDLE_ARY: TranslationBundle = {
   },
   ads: {
     reservedLabel: 'مساحة إعلانية',
-  },
-  affiliation: {
-    heading: 'أدوات عملية باش تنظم الأوراق والملفات ديالك',
-    subtitle:
-      'اختيارات مفيدة ديال الكلاصورات، قارئ بطاقة DNIe، كتب وأجندات باش ما تنسى حتى أجل.',
-    disclosure:
-      'إعلام الشراكة: كشركاء مع أمازون، هاد الروابط تقدر تجيب لينا عمولة بلا ما تزيد عليك حتى فرانك.',
-    items: [
-      {
-        title: 'ملفات وكلاصورات لترتيب الأوراق',
-        description: 'باش تفرق الفواتير والشواهد والتوصيلات ديال البنكة وما يضيع والو.',
-        cta: 'شوف الملفات فأمازون',
-        searchQuery: 'carpetas archivadores documentos expediente separadores',
-      },
-      {
-        title: 'قارئ بطاقة DNIe والشهادة الرقمية',
-        description: 'قارئ USB باش تخدم بالبطاقة الإلكترونية أو الشهادة الرقمية فالبوابات الرسمية.',
-        cta: 'شوف القارئات فأمازون',
-        searchQuery: 'lector tarjetas dnie usb certificado digital',
-      },
-      {
-        title: 'كتب على المشاريع، الشركات وإصلاح الدار',
-        description: 'دلائل عملية على المقاولات الصغار، الضرائب وإصلاح الطاقة فالسكن.',
-        cta: 'شوف الكتب فأمازون',
-        searchQuery: 'libros emprendimiento gestion pymes autonomos reforma vivienda',
-      },
-      {
-        title: 'أجندات لتتبع المواعيد والآجال',
-        description: 'باش تقيد تواريخ فتح الطلبات وآجال التبرير.',
-        cta: 'شوف الأجندات فأمازون',
-        searchQuery: 'agenda planificador seguimiento plazos oficina',
-      },
-    ],
   },
   editorial: {
     heading: 'دليل عملي: كيفاش توجد طلب المساعدة قبل ما تدخل للبوابة الرسمية',

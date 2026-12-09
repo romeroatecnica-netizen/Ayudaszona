@@ -123,7 +123,7 @@ export const LEGAL_RO: LegalContentBundle = {
     termsParagraphs: [
       'Accesul este gratuit, iar informațiile au caracter exclusiv orientativ și educativ.',
       'AyudasZona nu reprezintă nicio administrație publică și nu înlocuiește bazele oficiale BOE/BDNS.',
-      'Site-ul poate conține linkuri oficiale și linkuri de afiliere Amazon semnalate clar (tag=bastelar-21) fără costuri suplimentare.',
+      'Site-ul include linkuri externe exclusiv către portaluri oficiale și baze publice de subvenții pentru verificarea normelor în vigoare.',
     ],
   },
   contact: {
@@ -272,7 +272,7 @@ export const LEGAL_ZH: LegalContentBundle = {
     termsParagraphs: [
       '访问 https://ayudaszona.bastelar.com 完全免费，所有金额、期限和清单仅供参考与教育用途。',
       'AyudasZona 不属于任何政府机构，不代办官方申请，亦不替代 BOE 或 BDNS 公布的正式法规文件。',
-      '本站可能包含官方门户链接及明确标注的亚马逊联盟链接（tag=bastelar-21），不会向用户收取任何额外费用。',
+      '本站仅提供指向官方电子政务门户及公共补贴数据库的外部链接，以便用户核实最新法规细则。',
     ],
   },
   contact: {
@@ -424,7 +424,7 @@ export const LEGAL_FR: LegalContentBundle = {
     termsParagraphs: [
       'L’accès est gratuit et les contenus ont une portée strictement indicative et éducative.',
       'AyudasZona est indépendant de toute administration publique et ne remplace pas les textes officiels (BOE / BDNS).',
-      'Des liens officiels et des liens d’affiliation Amazon clairement signalés (tag=bastelar-21) peuvent figurer sans surcoût.',
+      'Ce site propose uniquement des liens externes vers des portails administratifs et bases de données publiques officielles.',
     ],
   },
   contact: {

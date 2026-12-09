@@ -10,13 +10,6 @@ export interface FaqEntry {
   answer: string;
 }
 
-export interface AffiliateCategory {
-  title: string;
-  description: string;
-  cta: string;
-  searchQuery: string;
-}
-
 export interface TranslationBundle {
   seo: {
     title: string;
@@ -128,12 +121,6 @@ export interface TranslationBundle {
   };
   ads: {
     reservedLabel: string;
-  };
-  affiliation: {
-    heading: string;
-    subtitle: string;
-    disclosure: string;
-    items: AffiliateCategory[];
   };
   editorial: {
     heading: string;

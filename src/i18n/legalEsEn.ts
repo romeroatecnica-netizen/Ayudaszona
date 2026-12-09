@@ -127,7 +127,7 @@ export const LEGAL_ES: LegalContentBundle = {
     termsParagraphs: [
       'El acceso y uso de https://ayudaszona.bastelar.com es gratuito y atribuye la condición de usuario. Toda la información sobre ayudas, cuantías orientativas, plazos y documentos tiene carácter meramente informativo y educativo.',
       'AyudasZona no pertenece a ninguna administración pública, no realiza presentaciones oficiales ante registros electrónicos y no sustituye las bases reguladoras publicadas en el BOE, BDNS o diarios oficiales autonómicos, ni constituye asesoramiento jurídico, fiscal o administrativo.',
-      'El sitio puede incluir enlaces externos a sedes oficiales y enlaces de afiliación comercial debidamente identificados (como Amazon EU, tag=bastelar-21), sin que ello suponga coste adicional alguno para el usuario.',
+      'El sitio incluye enlaces externos únicamente hacia sedes electrónicas y portales informativos oficiales para facilitar al usuario la verificación de convocatorias vigentes.',
     ],
   },
   contact: {
@@ -290,7 +290,7 @@ export const LEGAL_EN: LegalContentBundle = {
     termsParagraphs: [
       'Access to https://ayudaszona.bastelar.com is free of charge. All grant amounts, deadlines, and document lists are strictly indicative and provided for informational and educational purposes.',
       'AyudasZona is not affiliated with any public administration, does not submit official applications, and does not replace official regulatory texts published in BOE, BDNS, or regional gazettes.',
-      'This site may include links to official government portals and clearly disclosed affiliate links (such as Amazon EU, tag=bastelar-21) at zero extra cost to users.',
+      'This site includes external links solely to official e-portals and public subsidy databases so users can verify active regulatory rules.',
     ],
   },
   contact: {
