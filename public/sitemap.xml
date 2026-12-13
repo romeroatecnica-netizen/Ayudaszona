@@ -2,70 +2,70 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://ayudaszona.bastelar.com/</loc>
+    <loc>https://bastelar.com/es/ayudaszona/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ayudaszona.bastelar.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayudaszona.bastelar.com/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayudaszona.bastelar.com/?lang=ar" />
-    <xhtml:link rel="alternate" hreflang="ary" href="https://ayudaszona.bastelar.com/?lang=ary" />
-    <xhtml:link rel="alternate" hreflang="ro" href="https://ayudaszona.bastelar.com/?lang=ro" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://ayudaszona.bastelar.com/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayudaszona.bastelar.com/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayudaszona.bastelar.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bastelar.com/es/ayudaszona/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bastelar.com/es/ayudaszona/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bastelar.com/es/ayudaszona/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ary" href="https://bastelar.com/es/ayudaszona/?lang=ary" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://bastelar.com/es/ayudaszona/?lang=ro" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bastelar.com/es/ayudaszona/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bastelar.com/es/ayudaszona/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bastelar.com/es/ayudaszona/" />
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?lang=en</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?lang=en</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?lang=ar</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?lang=ar</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?lang=ary</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?lang=ary</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?lang=ro</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?lang=ro</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?lang=zh</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?lang=zh</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?lang=fr</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?lang=fr</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?page=about</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?page=about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?page=privacy</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?page=privacy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?page=cookies</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?page=cookies</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?page=legal</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?page=legal</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ayudaszona.bastelar.com/?page=contact</loc>
+    <loc>https://bastelar.com/es/ayudaszona/?page=contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -31,9 +31,9 @@ export const LEGAL_RO: LegalContentBundle = {
   },
   about: {
     title: 'Despre noi — Bastelar și AyudasZona',
-    subtitle: 'Scopul practic, echipa și metodologia de verificare pe ayudaszona.bastelar.com.',
+    subtitle: 'Scopul practic, echipa și metodologia de verificare pe bastelar.com/es/ayudaszona/.',
     paragraphs: [
-      'AyudasZona (ayudaszona.bastelar.com) face parte din proiectul editorial bastelar.com, o inițiativă independentă dezvoltată în Spania pentru a simplifica procedurile zilnice prin instrumente web gratuite care rulează integral în browser.',
+      'AyudasZona (bastelar.com/es/ayudaszona/) face parte din proiectul editorial bastelar.com, o inițiativă independentă dezvoltată în Spania pentru a simplifica procedurile zilnice prin instrumente web gratuite care rulează integral în browser.',
       'Scopul nostru este educativ și practic: să ajutăm PFA-urile, IMM-urile, familiile și tinerii din Spania să identifice programele de subvenții potrivite regiunii și profilului lor și să își pregătească actele înainte de portalul oficial.',
       'Conținutul este redactat și revizuit periodic de echipa Bastelar din Madrid, consultând surse oficiale precum BDNS, BOE și portalurile regionale, fără nicio afiliere cu administrațiile publice.',
     ],
@@ -48,11 +48,11 @@ export const LEGAL_RO: LegalContentBundle = {
     title: 'Politică de confidențialitate',
     updated: 'Ultima actualizare: decembrie 2026',
     intro:
-      'La AyudasZona (https://ayudaszona.bastelar.com), parte a bastelar.com, respectăm Regulamentul (UE) 2016/679 (RGPD) și legea spaniolă LOPDGDD.',
+      'La AyudasZona (https://bastelar.com/es/ayudaszona/), parte a bastelar.com, respectăm Regulamentul (UE) 2016/679 (RGPD) și legea spaniolă LOPDGDD.',
     adsenseHeading: 'Clauză specifică Google AdSense și cookie-ul DoubleClick',
     adsenseParagraphs: [
       'Acest site utilizează Google AdSense. Furnizori terți, inclusiv Google, utilizează module cookie (precum cookie-ul DoubleClick) pentru a difuza anunțuri pe baza vizitelor anterioare ale utilizatorului pe acest site sau pe alte site-uri web.',
-      'Utilizarea cookie-urilor de publicitate permite Google și partenerilor săi să afișeze anunțuri pe baza vizitelor pe https://ayudaszona.bastelar.com, conform opțiunii alese în panoul de consimțământ RGPD / TCF v2.2.',
+      'Utilizarea cookie-urilor de publicitate permite Google și partenerilor săi să afișeze anunțuri pe baza vizitelor pe https://bastelar.com/es/ayudaszona/, conform opțiunii alese în panoul de consimțământ RGPD / TCF v2.2.',
       'Utilizatorii pot dezactiva oricând publicitatea personalizată din Setările pentru anunțuri Google și pot gestiona preferințele pe aboutads.info:',
     ],
     adSettingsLabel: 'Dezactivează anunțurile personalizate Google (adssettings.google.com)',
@@ -78,21 +78,21 @@ export const LEGAL_RO: LegalContentBundle = {
     rows: [
       {
         name: 'ayudaszona_state_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Salvează filtrele, checklist-ul și ciorna local.',
         duration: 'Persistent până la ștergere',
         type: 'Tehnică necesară',
       },
       {
         name: 'ayudaszona_lang_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Reține limba aleasă.',
         duration: 'Persistent până la ștergere',
         type: 'Tehnică necesară',
       },
       {
         name: 'ayudaszona_consent_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Înregistrează opțiunea RGPD / TCF.',
         duration: '12 luni',
         type: 'Tehnică necesară',
@@ -113,7 +113,7 @@ export const LEGAL_RO: LegalContentBundle = {
     identityHeading: 'Date de identificare (Art. 10 LSSI-CE)',
     identityRows: [
       { label: 'Proiect / Site web', value: 'AyudasZona — Rețeaua Bastelar (bastelar.com)' },
-      { label: 'Domeniu oficial', value: 'https://ayudaszona.bastelar.com' },
+      { label: 'Domeniu oficial', value: 'https://bastelar.com/es/ayudaszona/' },
       { label: 'Responsabil', value: 'Echipa Editorială și Tehnică Bastelar' },
       { label: 'Locație', value: 'Madrid, Spania' },
       { label: 'E-mail contact', value: 'contacto@bastelar.com' },
@@ -180,9 +180,9 @@ export const LEGAL_ZH: LegalContentBundle = {
   },
   about: {
     title: '关于我们 — Bastelar 与 AyudasZona',
-    subtitle: '了解 ayudaszona.bastelar.com 的项目使命、实用定位与内容核验标准。',
+    subtitle: '了解 bastelar.com/es/ayudaszona/ 的项目使命、实用定位与内容核验标准。',
     paragraphs: [
-      'AyudasZona (ayudaszona.bastelar.com) 隶属于西班牙独立实用网站项目 bastelar.com，致力于通过纯浏览器端运行的免费工具简化日常行政与生活手续准备。',
+      'AyudasZona (bastelar.com/es/ayudaszona/) 隶属于西班牙独立实用网站项目 bastelar.com，致力于通过纯浏览器端运行的免费工具简化日常行政与生活手续准备。',
       '我们的宗旨完全出于教育与实用目的：帮助个体经营者、中小企业、家庭与青年按自治区和身份定位参考补贴，提前整理税务证明和报价单，并在前往官方电子大厅前打印清晰摘要。',
       '所有指南与条目均由马德里的 Bastelar 编辑与工程团队参考 BDNS 国家补贴数据库、BOE 官方公报及自治区官方门户定期编写和核对。本项目与任何公共行政部门均无隶属关系。',
     ],
@@ -197,11 +197,11 @@ export const LEGAL_ZH: LegalContentBundle = {
     title: '隐私政策',
     updated: '最后更新：2026年12月',
     intro:
-      'AyudasZona (https://ayudaszona.bastelar.com) 隶属 bastelar.com，严格遵守欧盟通用数据保护条例 (GDPR) 及西班牙第 3/2018 号组织法 (LOPDGDD)。',
+      'AyudasZona (https://bastelar.com/es/ayudaszona/) 隶属 bastelar.com，严格遵守欧盟通用数据保护条例 (GDPR) 及西班牙第 3/2018 号组织法 (LOPDGDD)。',
     adsenseHeading: 'Google AdSense 与 DoubleClick Cookie 专项条款',
     adsenseParagraphs: [
       '本网站使用由 Google 提供的 Google AdSense 广告服务。包括 Google 在内的第三方供应商会使用 Cookie（例如 DoubleClick Cookie），根据用户此前对本网站或互联网上其他网站的访问记录展示广告。',
-      'Google 对广告 Cookie 的使用使其及其合作伙伴能够根据用户对 https://ayudaszona.bastelar.com 及其他网站的访问情况展示广告，并严格遵循您在 GDPR / TCF v2.2 横幅中选择的授权状态。',
+      'Google 对广告 Cookie 的使用使其及其合作伙伴能够根据用户对 https://bastelar.com/es/ayudaszona/ 及其他网站的访问情况展示广告，并严格遵循您在 GDPR / TCF v2.2 横幅中选择的授权状态。',
       '用户可随时访问 Google 广告设置停用个性化广告，也可通过 aboutads.info 管理第三方广告商偏好：',
     ],
     adSettingsLabel: '在 Google 停用个性化广告 (adssettings.google.com)',
@@ -227,21 +227,21 @@ export const LEGAL_ZH: LegalContentBundle = {
     rows: [
       {
         name: 'ayudaszona_state_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: '在本地保存筛选条件、材料清单和草稿，不上传服务器。',
         duration: '持久保存直至手动清除',
         type: '必要技术项',
       },
       {
         name: 'ayudaszona_lang_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: '记住 7 种支持语言中的当前选择。',
         duration: '持久保存直至手动清除',
         type: '必要技术项',
       },
       {
         name: 'ayudaszona_consent_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: '记录用户的 GDPR / TCF 同意决定。',
         duration: '12 个月',
         type: '必要技术项',
@@ -262,7 +262,7 @@ export const LEGAL_ZH: LegalContentBundle = {
     identityHeading: '法定身份信息（西班牙 LSSI-CE 第 10 条）',
     identityRows: [
       { label: '项目 / 网站名称', value: 'AyudasZona — Bastelar 内容网络 (bastelar.com)' },
-      { label: '官方域名', value: 'https://ayudaszona.bastelar.com' },
+      { label: '官方域名', value: 'https://bastelar.com/es/ayudaszona/' },
       { label: '运营与编辑主体', value: 'Bastelar 编辑与开发团队（独立非营利性政务指引网站）' },
       { label: '所在地', value: '西班牙马德里 (Madrid, Spain)' },
       { label: '联系邮箱', value: 'contacto@bastelar.com' },
@@ -270,7 +270,7 @@ export const LEGAL_ZH: LegalContentBundle = {
     ],
     termsHeading: '使用条款与免责声明',
     termsParagraphs: [
-      '访问 https://ayudaszona.bastelar.com 完全免费，所有金额、期限和清单仅供参考与教育用途。',
+      '访问 https://bastelar.com/es/ayudaszona/ 完全免费，所有金额、期限和清单仅供参考与教育用途。',
       'AyudasZona 不属于任何政府机构，不代办官方申请，亦不替代 BOE 或 BDNS 公布的正式法规文件。',
       '本站仅提供指向官方电子政务门户及公共补贴数据库的外部链接，以便用户核实最新法规细则。',
     ],
@@ -332,9 +332,9 @@ export const LEGAL_FR: LegalContentBundle = {
   },
   about: {
     title: 'À propos — Bastelar et AyudasZona',
-    subtitle: 'Mission éditoriale, objectif pratique et méthode de vérification sur ayudaszona.bastelar.com.',
+    subtitle: 'Mission éditoriale, objectif pratique et méthode de vérification sur bastelar.com/es/ayudaszona/.',
     paragraphs: [
-      'AyudasZona (ayudaszona.bastelar.com) fait partie du projet éditorial bastelar.com, une initiative indépendante conçue en Espagne pour simplifier les démarches du quotidien grâce à des outils web gratuits fonctionnant entièrement dans le navigateur.',
+      'AyudasZona (bastelar.com/es/ayudaszona/) fait partie du projet éditorial bastelar.com, une initiative indépendante conçue en Espagne pour simplifier les démarches du quotidien grâce à des outils web gratuits fonctionnant entièrement dans le navigateur.',
       'Notre vocation est éducative et pratique : aider indépendants, PME, familles et jeunes en Espagne à repérer les aides correspondant à leur région et profil, préparer leurs justificatifs et imprimer une synthèse avant de se connecter au portail officiel.',
       'Les fiches sont rédigées et vérifiées périodiquement par l’équipe Bastelar à Madrid en recoupant la BDNS, le BOE et les portails régionaux, sans aucun lien avec les administrations publiques.',
     ],
@@ -349,11 +349,11 @@ export const LEGAL_FR: LegalContentBundle = {
     title: 'Politique de confidentialité',
     updated: 'Dernière mise à jour : décembre 2026',
     intro:
-      'Sur AyudasZona (https://ayudaszona.bastelar.com), rattaché à bastelar.com, nous respectons le RGPD (UE 2016/679) et la loi espagnole LOPDGDD.',
+      'Sur AyudasZona (https://bastelar.com/es/ayudaszona/), rattaché à bastelar.com, nous respectons le RGPD (UE 2016/679) et la loi espagnole LOPDGDD.',
     adsenseHeading: 'Clause spécifique Google AdSense et cookie DoubleClick',
     adsenseParagraphs: [
       'Ce site utilise Google AdSense. Des fournisseurs tiers, dont Google, utilisent des cookies (comme le cookie DoubleClick) pour diffuser des annonces en fonction des visites antérieures d’un utilisateur sur ce site web ou sur d’autres sites.',
-      'L’utilisation de cookies publicitaires permet à Google et à ses partenaires d’adapter les annonces selon vos visites sur https://ayudaszona.bastelar.com, conformément au consentement exprimé via notre bandeau RGPD / TCF v2.2.',
+      'L’utilisation de cookies publicitaires permet à Google et à ses partenaires d’adapter les annonces selon vos visites sur https://bastelar.com/es/ayudaszona/, conformément au consentement exprimé via notre bandeau RGPD / TCF v2.2.',
       'Vous pouvez désactiver à tout moment la publicité personnalisée via les Paramètres des annonces Google et gérer les cookies tiers sur aboutads.info :',
     ],
     adSettingsLabel: 'Désactiver la publicité personnalisée Google (adssettings.google.com)',
@@ -379,21 +379,21 @@ export const LEGAL_FR: LegalContentBundle = {
     rows: [
       {
         name: 'ayudaszona_state_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Enregistre localement filtres, checklist et brouillon.',
         duration: 'Persistant jusqu’à suppression',
         type: 'Technique nécessaire',
       },
       {
         name: 'ayudaszona_lang_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Mémorise la langue sélectionnée.',
         duration: 'Persistant jusqu’à suppression',
         type: 'Technique nécessaire',
       },
       {
         name: 'ayudaszona_consent_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Conserve votre choix RGPD / TCF.',
         duration: '12 mois',
         type: 'Technique nécessaire',
@@ -414,7 +414,7 @@ export const LEGAL_FR: LegalContentBundle = {
     identityHeading: 'Informations d’identification (Art. 10 LSSI-CE)',
     identityRows: [
       { label: 'Projet / Site web', value: 'AyudasZona — Réseau éditorial Bastelar (bastelar.com)' },
-      { label: 'Domaine officiel', value: 'https://ayudaszona.bastelar.com' },
+      { label: 'Domaine officiel', value: 'https://bastelar.com/es/ayudaszona/' },
       { label: 'Éditeur / Responsable', value: 'Équipe Éditoriale et Technique Bastelar' },
       { label: 'Localisation', value: 'Madrid, Espagne' },
       { label: 'E-mail de contact', value: 'contacto@bastelar.com' },

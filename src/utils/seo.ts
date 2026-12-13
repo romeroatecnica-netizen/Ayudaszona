@@ -165,8 +165,10 @@ export function syncDocumentSeo(
       '@graph': [
         {
           '@type': 'WebApplication',
+          '@id': `${canonicalUrl}#webapp`,
           name: 'AyudasZona',
           url: canonicalUrl,
+          mainEntityOfPage: canonicalUrl,
           applicationCategory: 'UtilitiesApplication',
           operatingSystem: 'All',
           inLanguage: lang,

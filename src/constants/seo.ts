@@ -1,6 +1,6 @@
 import type { PageId, SupportedLang } from '../types/grants';
 
-export const CANONICAL_ORIGIN = 'https://ayudaszona.bastelar.com';
+export const CANONICAL_ORIGIN = 'https://bastelar.com/es/ayudaszona';
 
 export const SUPPORTED_LANGS: readonly SupportedLang[] = [
   'es',

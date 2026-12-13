@@ -14,21 +14,21 @@
     />
     <meta name="robots" content="index, follow" />
 
-    <!-- Canonical & Hreflang (Source of truth: https://ayudaszona.bastelar.com) -->
-    <link rel="canonical" href="https://ayudaszona.bastelar.com/" />
-    <link rel="alternate" hreflang="es" href="https://ayudaszona.bastelar.com/" />
-    <link rel="alternate" hreflang="en" href="https://ayudaszona.bastelar.com/?lang=en" />
-    <link rel="alternate" hreflang="ar" href="https://ayudaszona.bastelar.com/?lang=ar" />
-    <link rel="alternate" hreflang="ary" href="https://ayudaszona.bastelar.com/?lang=ary" />
-    <link rel="alternate" hreflang="ro" href="https://ayudaszona.bastelar.com/?lang=ro" />
-    <link rel="alternate" hreflang="zh" href="https://ayudaszona.bastelar.com/?lang=zh" />
-    <link rel="alternate" hreflang="fr" href="https://ayudaszona.bastelar.com/?lang=fr" />
-    <link rel="alternate" hreflang="x-default" href="https://ayudaszona.bastelar.com/" />
+    <!-- Canonical & Hreflang (Source of truth: https://bastelar.com/es/ayudaszona/) -->
+    <link rel="canonical" href="https://bastelar.com/es/ayudaszona/" />
+    <link rel="alternate" hreflang="es" href="https://bastelar.com/es/ayudaszona/" />
+    <link rel="alternate" hreflang="en" href="https://bastelar.com/es/ayudaszona/?lang=en" />
+    <link rel="alternate" hreflang="ar" href="https://bastelar.com/es/ayudaszona/?lang=ar" />
+    <link rel="alternate" hreflang="ary" href="https://bastelar.com/es/ayudaszona/?lang=ary" />
+    <link rel="alternate" hreflang="ro" href="https://bastelar.com/es/ayudaszona/?lang=ro" />
+    <link rel="alternate" hreflang="zh" href="https://bastelar.com/es/ayudaszona/?lang=zh" />
+    <link rel="alternate" hreflang="fr" href="https://bastelar.com/es/ayudaszona/?lang=fr" />
+    <link rel="alternate" hreflang="x-default" href="https://bastelar.com/es/ayudaszona/" />
 
     <!-- OpenGraph & Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AyudasZona" />
-    <meta property="og:url" content="https://ayudaszona.bastelar.com/" />
+    <meta property="og:url" content="https://bastelar.com/es/ayudaszona/" />
     <meta property="og:locale" content="es_ES" />
     <meta
       property="og:title"
@@ -66,8 +66,10 @@
         "@graph": [
           {
             "@type": "WebApplication",
+            "@id": "https://bastelar.com/es/ayudaszona/#webapp",
             "name": "AyudasZona",
-            "url": "https://ayudaszona.bastelar.com/",
+            "url": "https://bastelar.com/es/ayudaszona/",
+            "mainEntityOfPage": "https://bastelar.com/es/ayudaszona/",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "All",
             "inLanguage": "es",
@@ -122,6 +124,6 @@
   </head>
   <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-[#1E40AF]/15 selection:text-[#1E40AF]">
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

@@ -32,9 +32,9 @@ export const LEGAL_ES: LegalContentBundle = {
   about: {
     title: 'Sobre nosotros — Bastelar y AyudasZona',
     subtitle:
-      'Información editorial, propósito práctico y metodología de verificación de contenidos en ayudaszona.bastelar.com.',
+      'Información editorial, propósito práctico y metodología de verificación de contenidos en bastelar.com/es/ayudaszona/.',
     paragraphs: [
-      'AyudasZona (ayudaszona.bastelar.com) forma parte del proyecto editorial y de herramientas útiles bastelar.com, un espacio independiente desarrollado desde España para simplificar trámites cotidianos mediante utilidades web rápidas, claras y gratuitas que funcionan íntegramente en el navegador del usuario.',
+      'AyudasZona (bastelar.com/es/ayudaszona/) forma parte del proyecto editorial y de herramientas útiles bastelar.com, un espacio independiente desarrollado desde España para simplificar trámites cotidianos mediante utilidades web rápidas, claras y gratuitas que funcionan íntegramente en el navegador del usuario.',
       'Nuestro propósito es estrictamente educativo y práctico: ayudar a personas autónomas, pequeñas empresas, familias, jóvenes e inquilinos a identificar qué líneas habituales de ayudas o subvenciones corresponden a su Comunidad Autónoma y perfil, organizar con antelación los certificados, memorias y facturas exigidos, y llevar un resumen ordenado antes de acceder a la sede electrónica oficial.',
       'El contenido y las fichas orientativas son redactados y revisados periódicamente por el equipo editorial y de desarrollo web de Bastelar en Madrid, contrastando las estructuras documentales de la Base de Datos Nacional de Subvenciones (BDNS), el BOE, boletines autonómicos y portales de energía, comercio y vivienda. AyudasZona es un proyecto independiente sin vínculo ni representación institucional de administraciones públicas.',
     ],
@@ -49,11 +49,11 @@ export const LEGAL_ES: LegalContentBundle = {
     title: 'Política de Privacidad',
     updated: 'Última actualización: diciembre de 2026',
     intro:
-      'En AyudasZona (https://ayudaszona.bastelar.com), perteneciente a bastelar.com, respetamos tu privacidad y cumplimos con el Reglamento General de Protección de Datos (RGPD - Reglamento UE 2016/679) y la Ley Orgánica 3/2018 (LOPDGDD).',
+      'En AyudasZona (https://bastelar.com/es/ayudaszona/), perteneciente a bastelar.com, respetamos tu privacidad y cumplimos con el Reglamento General de Protección de Datos (RGPD - Reglamento UE 2016/679) y la Ley Orgánica 3/2018 (LOPDGDD).',
     adsenseHeading: 'Cláusula específica de publicidad y Google AdSense (cookie de DoubleClick)',
     adsenseParagraphs: [
       'Este sitio web utiliza Google AdSense, un servicio de publicidad proporcionado por Google Ireland Limited / Google LLC. Proveedores terceros, incluido Google, utilizan cookies (como la cookie de DoubleClick / DART) para mostrar anuncios basados en las visitas anteriores del usuario a este sitio web o a otros sitios web de Internet.',
-      'El uso de cookies publicitarias permite a Google y a sus socios mostrar anuncios a los usuarios en función de las visitas realizadas a https://ayudaszona.bastelar.com y a otras páginas de la red. Dichas cookies se rigen por las preferencias otorgadas en nuestro gestor de consentimiento (RGPD / TCF v2.2).',
+      'El uso de cookies publicitarias permite a Google y a sus socios mostrar anuncios a los usuarios en función de las visitas realizadas a https://bastelar.com/es/ayudaszona/ y a otras páginas de la red. Dichas cookies se rigen por las preferencias otorgadas en nuestro gestor de consentimiento (RGPD / TCF v2.2).',
       'Los usuarios pueden inhabilitar en cualquier momento la publicidad personalizada accediendo a la Configuración de anuncios de Google, así como gestionar las cookies de proveedores terceros adheridos en aboutads.info:',
     ],
     adSettingsLabel: 'Inhabilitar publicidad personalizada en Google (adssettings.google.com)',
@@ -69,7 +69,7 @@ export const LEGAL_ES: LegalContentBundle = {
     title: 'Política de Cookies',
     updated: 'Última actualización: diciembre de 2026',
     intro:
-      'De acuerdo con el artículo 22.2 de la Ley 34/2002 (LSSI-CE) y las directrices del RGPD / marco IAB TCF v2.2, te informamos con transparencia sobre las tecnologías de almacenamiento local y cookies utilizadas en https://ayudaszona.bastelar.com.',
+      'De acuerdo con el artículo 22.2 de la Ley 34/2002 (LSSI-CE) y las directrices del RGPD / marco IAB TCF v2.2, te informamos con transparencia sobre las tecnologías de almacenamiento local y cookies utilizadas en https://bastelar.com/es/ayudaszona/.',
     reopenConsentBtn: 'Cambiar o revocar consentimiento de cookies',
     tableHeaders: {
       name: 'Nombre / Identificador',
@@ -81,21 +81,21 @@ export const LEGAL_ES: LegalContentBundle = {
     rows: [
       {
         name: 'ayudaszona_state_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Guardar filtros de zona/perfil, checklist documental y borrador local sin enviar datos al servidor.',
         duration: 'Persistente hasta borrado manual',
         type: 'Técnica necesaria',
       },
       {
         name: 'ayudaszona_lang_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Recordar el idioma elegido entre los 7 idiomas soportados.',
         duration: 'Persistente hasta borrado manual',
         type: 'Técnica necesaria',
       },
       {
         name: 'ayudaszona_consent_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Almacenar la decisión de consentimiento RGPD / TCF del usuario.',
         duration: '12 meses (o hasta modificación)',
         type: 'Técnica necesaria',
@@ -117,7 +117,7 @@ export const LEGAL_ES: LegalContentBundle = {
     identityHeading: 'Datos identificativos (Art. 10 LSSI-CE)',
     identityRows: [
       { label: 'Nombre del proyecto / Sitio web', value: 'AyudasZona — Red editorial Bastelar (bastelar.com)' },
-      { label: 'Dominio oficial', value: 'https://ayudaszona.bastelar.com' },
+      { label: 'Dominio oficial', value: 'https://bastelar.com/es/ayudaszona/' },
       { label: 'Titular / Responsable', value: 'Equipo Editorial y Desarrollo Bastelar (Titular particular de actividad informativa web)' },
       { label: 'Domicilio / Ubicación', value: 'Madrid, España (datos completos para notificaciones legales disponibles previa solicitud por correo)' },
       { label: 'Correo electrónico de contacto', value: 'contacto@bastelar.com' },
@@ -125,7 +125,7 @@ export const LEGAL_ES: LegalContentBundle = {
     ],
     termsHeading: 'Condiciones de uso y exención de responsabilidad',
     termsParagraphs: [
-      'El acceso y uso de https://ayudaszona.bastelar.com es gratuito y atribuye la condición de usuario. Toda la información sobre ayudas, cuantías orientativas, plazos y documentos tiene carácter meramente informativo y educativo.',
+      'El acceso y uso de https://bastelar.com/es/ayudaszona/ es gratuito y atribuye la condición de usuario. Toda la información sobre ayudas, cuantías orientativas, plazos y documentos tiene carácter meramente informativo y educativo.',
       'AyudasZona no pertenece a ninguna administración pública, no realiza presentaciones oficiales ante registros electrónicos y no sustituye las bases reguladoras publicadas en el BOE, BDNS o diarios oficiales autonómicos, ni constituye asesoramiento jurídico, fiscal o administrativo.',
       'El sitio incluye enlaces externos únicamente hacia sedes electrónicas y portales informativos oficiales para facilitar al usuario la verificación de convocatorias vigentes.',
     ],
@@ -195,9 +195,9 @@ export const LEGAL_EN: LegalContentBundle = {
   about: {
     title: 'About Us — Bastelar & AyudasZona',
     subtitle:
-      'Editorial mission, practical purpose, and content verification methodology behind ayudaszona.bastelar.com.',
+      'Editorial mission, practical purpose, and content verification methodology behind bastelar.com/es/ayudaszona/.',
     paragraphs: [
-      'AyudasZona (ayudaszona.bastelar.com) is part of the bastelar.com editorial utilities project, an independent initiative built in Spain to simplify everyday administrative and practical workflows through fast, transparent, 100% browser-based tools.',
+      'AyudasZona (bastelar.com/es/ayudaszona/) is part of the bastelar.com editorial utilities project, an independent initiative built in Spain to simplify everyday administrative and practical workflows through fast, transparent, 100% browser-based tools.',
       'Our purpose is strictly educational and practical: helping freelancers, small businesses, families, young adults, and tenants identify indicative grant schemes by Autonomous Community and profile, prepare required certificates and quotes ahead of time, and print a structured checklist before logging in to official e-portals.',
       'All guides and indicative grant cards are authored and periodically reviewed by the Bastelar web engineering and editorial team in Madrid, cross-referencing documentary structures from Spain’s National Subsidies Database (BDNS), BOE, regional official gazettes, and public energy/housing portals. AyudasZona is completely independent and has no institutional affiliation with public administrations.',
     ],
@@ -212,11 +212,11 @@ export const LEGAL_EN: LegalContentBundle = {
     title: 'Privacy Policy',
     updated: 'Last updated: December 2026',
     intro:
-      'At AyudasZona (https://ayudaszona.bastelar.com), operated under bastelar.com, we respect your privacy and comply with the EU General Data Protection Regulation (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).',
+      'At AyudasZona (https://bastelar.com/es/ayudaszona/), operated under bastelar.com, we respect your privacy and comply with the EU General Data Protection Regulation (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).',
     adsenseHeading: 'Specific Google AdSense & DoubleClick Cookie Clause',
     adsenseParagraphs: [
       'This website uses Google AdSense, an advertising service provided by Google Ireland Limited / Google LLC. Third-party vendors, including Google, use cookies (such as the DoubleClick / DART cookie) to serve ads based on a user’s prior visits to this website or other websites on the Internet.',
-      'Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visit to https://ayudaszona.bastelar.com and/or other sites on the Internet, subject to the consent preferences selected in our GDPR / TCF v2.2 banner.',
+      'Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visit to https://bastelar.com/es/ayudaszona/ and/or other sites on the Internet, subject to the consent preferences selected in our GDPR / TCF v2.2 banner.',
       'Users may opt out of personalized advertising at any time by visiting Google Ads Settings, or manage third-party vendor cookies via aboutads.info:',
     ],
     adSettingsLabel: 'Opt out of personalized ads on Google (adssettings.google.com)',
@@ -232,7 +232,7 @@ export const LEGAL_EN: LegalContentBundle = {
     title: 'Cookie Policy',
     updated: 'Last updated: December 2026',
     intro:
-      'Pursuant to Article 22.2 of Spain’s Law 34/2002 (LSSI-CE) and GDPR / IAB TCF v2.2 guidelines, below is full detail on the local storage items and cookies used on https://ayudaszona.bastelar.com.',
+      'Pursuant to Article 22.2 of Spain’s Law 34/2002 (LSSI-CE) and GDPR / IAB TCF v2.2 guidelines, below is full detail on the local storage items and cookies used on https://bastelar.com/es/ayudaszona/.',
     reopenConsentBtn: 'Change or withdraw cookie consent',
     tableHeaders: {
       name: 'Name / Identifier',
@@ -244,21 +244,21 @@ export const LEGAL_EN: LegalContentBundle = {
     rows: [
       {
         name: 'ayudaszona_state_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Saves regional/profile filters, checklist marks, and non-sensitive draft locally.',
         duration: 'Persistent until cleared',
         type: 'Strictly necessary',
       },
       {
         name: 'ayudaszona_lang_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Remembers the chosen interface language across the 7 supported languages.',
         duration: 'Persistent until cleared',
         type: 'Strictly necessary',
       },
       {
         name: 'ayudaszona_consent_v1',
-        provider: 'ayudaszona.bastelar.com (localStorage)',
+        provider: 'bastelar.com/es/ayudaszona/ (localStorage)',
         purpose: 'Records your GDPR / TCF consent preference.',
         duration: '12 months (or until updated)',
         type: 'Strictly necessary',
@@ -280,7 +280,7 @@ export const LEGAL_EN: LegalContentBundle = {
     identityHeading: 'Identifying Information (Art. 10 LSSI-CE, Spain)',
     identityRows: [
       { label: 'Project / Website', value: 'AyudasZona — Bastelar Editorial Network (bastelar.com)' },
-      { label: 'Official Domain', value: 'https://ayudaszona.bastelar.com' },
+      { label: 'Official Domain', value: 'https://bastelar.com/es/ayudaszona/' },
       { label: 'Operator / Publisher', value: 'Bastelar Editorial & Web Engineering Team (Independent non-commercial informative portal)' },
       { label: 'Location', value: 'Madrid, Spain (full legal notification details available upon verified email request)' },
       { label: 'Contact Email', value: 'contacto@bastelar.com' },
@@ -288,7 +288,7 @@ export const LEGAL_EN: LegalContentBundle = {
     ],
     termsHeading: 'Terms of Use & Liability Disclaimer',
     termsParagraphs: [
-      'Access to https://ayudaszona.bastelar.com is free of charge. All grant amounts, deadlines, and document lists are strictly indicative and provided for informational and educational purposes.',
+      'Access to https://bastelar.com/es/ayudaszona/ is free of charge. All grant amounts, deadlines, and document lists are strictly indicative and provided for informational and educational purposes.',
       'AyudasZona is not affiliated with any public administration, does not submit official applications, and does not replace official regulatory texts published in BOE, BDNS, or regional gazettes.',
       'This site includes external links solely to official e-portals and public subsidy databases so users can verify active regulatory rules.',
     ],
